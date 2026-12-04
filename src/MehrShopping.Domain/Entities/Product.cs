@@ -1,14 +1,15 @@
-﻿using MehrShopping.Domain.Errors;
+﻿using MehrShopping.Domain;
+using MehrShopping.Domain.Errors;
 using MehrShopping.Domain.Exceptions;
 using MehrShopping.Domain.ValueObjects;
 using System.ComponentModel.DataAnnotations;
-
 namespace MehrShopping.Domain.Entities
 {
-    public class Product
+    public class Product : ISoftDeletable
     {
         public Name Name { get; private set; }
         public Quantity StockQuantity { get; private set; }
+        public bool IsDeleted { get; set; }
 
 
         private Product(Name name, Quantity stockQuantity)
