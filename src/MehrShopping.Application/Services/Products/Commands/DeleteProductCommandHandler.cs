@@ -25,6 +25,8 @@ namespace MehrShopping.Application.Services.Products.Commands
             if (product == null)
                 return Result<Product>.Failure(new ApplicationError(ApplicationErrorCodes.ProductNotFound, nameof(product)));
 
+            product.DeleteProduct(product.Id);
+
             _productRepository.Delete(product);
             await _unitOfWork.SaveChangesAsync();
 

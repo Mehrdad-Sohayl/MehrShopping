@@ -63,6 +63,7 @@ namespace MehrShopping.Infrastructure.Repositories
             IQueryable<Invoice> query =
                 _context
                 .Invoices
+                .IgnoreQueryFilters()
                 .Include(i => i.Items)
                 .ThenInclude(ii => ii.Product)
                 .AsNoTracking();
